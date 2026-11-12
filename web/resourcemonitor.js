@@ -969,7 +969,8 @@ app.registerExtension({
     name: "KayTool.ResourceMonitor",
     async setup() {
         await KayResourceMonitor.init();
-        const showMenuButton = new (await import("/scripts/ui/components/button.js")).ComfyButton({
+        const { ComfyButton } = window.comfyAPI.button;
+        const showMenuButton = new ComfyButton({
             content: "𝙆 Monitor",
             action: () => {
                 if (KayResourceMonitor.isVisible) {
